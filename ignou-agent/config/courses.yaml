@@ -1,0 +1,48 @@
+# What the agent studies. Add a semester by adding a block here; no code changes needed.
+# `papers` are public PDFs on ignou.ac.in. The agent reads the session printed on
+# each paper and refuses to count a paper whose session or course code differs.
+programme: BCA_NEWOL
+semester: 1
+courses:
+  - code: BEVAE-181
+    lms_id: 755
+    title: Environmental Studies
+    credits: 4
+    papers:
+      - {session: 2024-12, url: "https://www.ignou.ac.in/viewFile/ldd/downloads/BEVAE-181.pdf"}
+      - {session: 2025-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BEVAE-181.pdf"}
+      - {session: 2025-12, url: "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BEVAE-181.pdf"}
+      - {session: 2026-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BEVAE-181.pdf"}
+  - code: BCS-012
+    lms_id: 759
+    title: Basic Mathematics
+    credits: 4
+    vision: true            # formulas do not survive text extraction, so send the PDF itself
+    papers:
+      - {session: 2024-12, url: "https://www.ignou.ac.in/viewFile/ldd/downloads/BCS-012.pdf"}
+      - {session: 2025-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BCS-012.pdf"}
+      - {session: 2025-12, url: "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BCS-012.pdf"}
+      - {session: 2026-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BCS-012.pdf"}
+  - code: BEGLA-136
+    lms_id: 756
+    title: English at the Workplace
+    credits: 6
+    papers:
+      - {session: 2024-12, url: "https://www.ignou.ac.in/viewFile/ldd/downloads/BEGLA-136.pdf"}
+      - {session: 2025-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BEGLA-136.pdf"}
+      - {session: 2025-12, url: "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BEGLA-136.pdf"}
+      - {session: 2026-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BEGLA-136.pdf"}
+  - code: BCS-111
+    lms_id: 757
+    title: Computer Basics and PC Software
+    credits: 4
+    aliases: [BCS-011]      # both codes share one question paper
+    papers:                 # no readable December 2024 paper was found
+      - {session: 2025-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2025/BCS-011.pdf"}
+      - {session: 2025-12, url: "https://www.ignou.ac.in/viewFile/ldd/qpdec2025/BCS-011.pdf"}
+      - {session: 2026-06, url: "https://www.ignou.ac.in/viewFile/ldd/qpjune2026/BCS-011-BCS-111.pdf"}
+  - code: BCSL-013
+    lms_id: 758
+    title: Computer Basics and PC Software Lab
+    credits: 2
+    papers: []              # practical exam, no public theory paper

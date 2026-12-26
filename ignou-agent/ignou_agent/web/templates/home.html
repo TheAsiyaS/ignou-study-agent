@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGNOU study agent</title>
+<style>
+  :root { color-scheme: dark }
+  * { box-sizing: border-box }
+  body { margin: 0; background: #0b0b0c; color: #f2f2f2; font: 16px/1.5 system-ui, "Segoe UI", sans-serif }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px }
+  h1 { font-size: 1.5rem; margin: 0 0 20px }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px }
+  a { color: #ffe45c }
+  ul { list-style: none; margin: 0; padding: 0 }
+  .row { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #2a2a2d }
+  .row > div { flex: 1; min-width: 0; overflow-wrap: anywhere }
+  small { color: #b0b0b5; display: block }
+  button, input, select { font: inherit; border-radius: 6px; border: 1px solid #55555a; background: #1a1a1c; color: inherit; padding: 7px 12px; min-height: 40px }
+  button { cursor: pointer }
+  .main { background: #d10067; border-color: #d10067; color: #fff }
+  :focus-visible { outline: 2px solid #ffe45c; outline-offset: 2px }
+  details > summary { cursor: pointer; padding: 12px 0; border-bottom: 1px solid #2a2a2d; font-weight: 600 }
+  .ask { display: flex; gap: 8px; flex-wrap: wrap }
+  .ask input { flex: 1 1 260px }
+  .warn { color: #ffb84d }
+  .good { color: #7be495 }
+  .answer { background: #161618; border-radius: 8px; padding: 14px 16px; margin-top: 12px }
+</style>
+<main>
+  <h1>IGNOU study agent</h1>
+
+  {% for c in checks if c.error %}
+  <p class="warn">{{ c.name }} could not be checked. Last success: {{ c.last_ok[:16].replace('T', ' ') or 'never' }}. {{ c.error }}</p>
+  {% endfor %}
+
+  <h2>Deadlines</h2>
+  <ul>
+    {% for d in deadlines %}
+    <li class="row"><div><a href="{{ d.url }}" rel="noreferrer">{{ d.title }}</a>
+      <small class="{{ 'warn' if d.left <= 7 }}">{{ d.when }}, {{ d.left }} day{{ '' if d.left == 1 else 's' }} left</small></div>
+      <form method="post" action="/deadlines/done"><input type="hidden" name="key" value="{{ d.key }}"><button>Mark done</button></form></li>
+    {% else %}<li class="row">No open deadlines found yet.</li>{% endfor %}
+    {% for f in facts if f.key != 'Problems' %}
+    <li class="row"><div>{{ f.key }}: {{ f.value }}<small>Checked {{ f.updated[:16].replace('T', ' ') }} UTC</small></div></li>
+    {% endfor %}
+  </ul>
+
+  <h2>Ask your textbooks</h2>
+  <form class="ask" method="post" action="/ask">
+    <input name="question" aria-label="Question" placeholder="What is possibilism?" required minlength="3" maxlength="500" value="{{ question or '' }}">
+    <select name="course" aria-label="Subject"><option value="">All subjects</option>
+      {% for c in courses %}<option value="{{ c.code }}">{{ c.code }}</option>{% endfor %}</select>
+    <button class="main">Ask</button>
+  </form>
+  {% if result %}
+  <div class="answer">
+    {% if result.found %}{{ result.answer }}<small>Source: {{ result.sources | join('; ') }}</small>
+    {% else %}{{ result.error or 'Your textbooks do not answer this.' }}{% endif %}
+  </div>
+  {% endif %}
+
+  <h2>Subjects</h2>
+  {% for c in courses %}
+  <details {{ 'open' if loop.first }}>
+    <summary>{{ c.code }} {{ c.title }}: {{ c.ready }} of {{ c.units | length }} notes ready, {{ c.studied }} studied</summary>
+    <ul>
+      {% for u in c.units %}
+      <li class="row" id="{{ u.id }}"><div>
+        {% if u.status in ('ready', 'review') %}<span class="good" aria-label="notes ready">✓</span> <a href="/notes/{{ u.id }}">{% endif %}Block {{ u.block }}, Unit {{ u.unit }}: {{ u.title }}{% if u.status in ('ready', 'review') %}</a>{% else %}<small>{{ {'found': 'Not downloaded yet', 'downloaded': 'Waiting for notes', 'working': 'Notes started', 'failed': 'Failed, will be tried again'}.get(u.status, u.status) }}</small>{% endif %}
+        {% for p in u.problems %}<small class="warn">Please check: {{ p }}</small>{% endfor %}</div>
+        {% if u.status in ('ready', 'review') %}
+        <form method="post" action="/units/{{ u.id }}/studied"><input type="hidden" name="value" value="{{ 0 if u.studied else 1 }}"><button>{{ 'Studied, undo' if u.studied else 'Mark studied' }}</button></form>
+        {% endif %}</li>
+      {% else %}<li class="row">No units yet. Run the sync command.</li>{% endfor %}
+    </ul>
+    {% for p in c.papers if p.status != 'ok' %}<small class="warn">Past paper {{ p.session }} is not counted: {{ p.detail }}</small>{% endfor %}
+  </details>
+  {% endfor %}
+
+  <h2>Updates</h2>
+  <ul>{% for n in notices %}<li class="row"><div>{% if n.url %}<a href="{{ n.url }}" rel="noreferrer">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</div></li>
+    {% else %}<li class="row">No updates yet.</li>{% endfor %}</ul>
+</main>
+</html>

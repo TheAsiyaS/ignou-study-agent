@@ -1,0 +1,14 @@
+[
+  {"id": "dec24-1", "question": "Which one is not a Sustainable Development Goal?", "options": ["No Poverty", "Zero Hunger", "Climate Action", "Gender equity"], "section": "1.6", "answer": "4"},
+  {"id": "dec24-2", "question": "Which is an example of a human modified environment?", "options": ["Forest", "Ocean", "Orchards", "Glacier"], "section": "1.3.2", "answer": "3"},
+  {"id": "dec24-3", "question": "Who called sustainable development an oxymoron?", "options": ["Brundtland", "Herman Daly", "Ratzel", "Febvre"], "section": "1.5", "answer": "2"},
+  {"id": "dec24-4", "question": "Which is a biotic component of the environment?", "options": ["Saprotrophs", "Soil", "Water", "Light"], "section": "1.3.1", "answer": "1"},
+  {"id": "jun25-1", "question": "Which is an example of a human modified environment?", "options": ["Desert", "River", "Plantations", "Mountain"], "section": "1.3.2", "answer": "3"},
+  {"id": "jun25-2", "question": "Which one is not a Sustainable Development Goal?", "options": ["Quality Education", "Life on Land", "Clean Water and Sanitation", "Social equity"], "section": "1.6", "answer": "4"},
+  {"id": "dec25-1", "question": "What is the name of the Brundtland Commission report?", "options": ["Our Common Future", "Limits to Growth", "Silent Spring", "Agenda 21"], "section": "1.5", "answer": "1"},
+  {"id": "dec25-2", "question": "How many Sustainable Development Goals are there?", "options": ["8", "15", "17", "21"], "section": "1.6", "answer": "3"},
+  {"id": "dec25-3", "question": "Environmental determinism is linked with", "options": ["Febvre", "Ratzel", "Daly", "Taylor"], "section": "1.4", "answer": "2"},
+  {"id": "jun26-1", "question": "Which is a human made environment?", "options": ["Forest", "Grassland", "Lake", "Crop fields"], "section": "1.3.2", "answer": "4"},
+  {"id": "jun26-2", "question": "Who proposed possibilism?", "options": ["Ratzel", "Febvre", "Huntington", "Semple"], "section": "1.4", "answer": "2"},
+  {"id": "jun26-3", "question": "What does demographic transition describe?", "options": ["Soil change", "Climate change", "Change in population growth with development", "Forest loss"], "section": "1.5", "answer": "3"}
+]
