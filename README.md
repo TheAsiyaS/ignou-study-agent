@@ -1,4 +1,4 @@
-# IGNOU Study Agent
+# Online degree assist agent 
 
 An agent that reads my university's student portals, turns official textbook units into exam-focused notes, and reminds me about deadlines. It runs on a laptop and uses only free services.
 
